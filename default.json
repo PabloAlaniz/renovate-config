@@ -1,42 +1,50 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Base preset: weekly batches, grouped families, majors on approval, security fixes right away.",
+  "description": "Base preset: weekly batches, one pull request for minor and patch updates, majors on approval, security fixes right away.",
   "extends": [
     "config:recommended",
     ":dependencyDashboard",
     ":semanticCommitTypeAll(chore)",
     "github>PabloAlaniz/renovate-config:groups",
+    "github>PabloAlaniz/renovate-config:non-major",
     "github>PabloAlaniz/renovate-config:own-packages"
   ],
   "timezone": "America/Argentina/Buenos_Aires",
-  "schedule": ["before 9am on monday"],
+  "schedule": [
+    "before 9am on monday"
+  ],
   "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
   "minimumReleaseAge": "3 days",
-  "platformAutomerge": true,
-  "labels": ["dependencies"],
+  "platformAutomerge": false,
+  "labels": [
+    "dependencies"
+  ],
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 9am on the first day of the month"]
+    "schedule": [
+      "before 9am on the first day of the month"
+    ],
+    "automerge": true
   },
   "vulnerabilityAlerts": {
-    "labels": ["dependencies", "security"],
-    "schedule": ["at any time"],
+    "labels": [
+      "dependencies",
+      "security"
+    ],
+    "schedule": [
+      "at any time"
+    ],
     "minimumReleaseAge": null,
     "automerge": true
   },
   "packageRules": [
     {
       "description": "Majors wait for a tick in the Dependency Dashboard.",
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "dependencyDashboardApproval": true
-    },
-    {
-      "description": "Development tooling merges itself on minor and patch when the checks pass.",
-      "matchDepTypes": ["devDependencies", "dev", "dev-dependencies", "dependency-groups"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchCurrentVersion": "!/^0/",
-      "automerge": true
     }
   ]
 }
