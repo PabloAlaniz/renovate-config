@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Packages published from this account: taken as soon as they are out, and merged when the checks pass.",
+  "packageRules": [
+    {
+      "description": "No waiting, no batching, and the declared range follows the release.",
+      "matchPackageNames": ["omni*", "campanita", "gsuite-*"],
+      "groupName": null,
+      "schedule": ["at any time"],
+      "minimumReleaseAge": null,
+      "rangeStrategy": "bump",
+      "dependencyDashboardApproval": false
+    },
+    {
+      "description": "Minor and patch releases merge themselves; a major stays open for review.",
+      "matchPackageNames": ["omni*", "campanita", "gsuite-*"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    }
+  ]
+}

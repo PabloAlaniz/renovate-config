@@ -1,0 +1,49 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "One pull request per family of packages that move together.",
+  "packageRules": [
+    {
+      "groupName": "react",
+      "matchPackageNames": ["react", "react-dom", "react-is", "@types/react", "@types/react-dom"]
+    },
+    {
+      "groupName": "vite and vitest",
+      "matchPackageNames": ["vite", "vitest", "@vitejs/**", "@vitest/**", "jsdom", "happy-dom"]
+    },
+    {
+      "groupName": "eslint",
+      "matchPackageNames": ["eslint", "@eslint/**", "eslint-*", "typescript-eslint", "@typescript-eslint/**", "globals"]
+    },
+    {
+      "groupName": "testing library",
+      "matchPackageNames": ["@testing-library/**"]
+    },
+    {
+      "groupName": "tailwind",
+      "matchPackageNames": ["tailwindcss", "@tailwindcss/**", "tailwind-merge", "postcss", "autoprefixer"]
+    },
+    {
+      "groupName": "next",
+      "matchPackageNames": ["next", "@next/**", "eslint-config-next"]
+    },
+    {
+      "groupName": "cloudflare workers",
+      "matchPackageNames": ["wrangler", "@cloudflare/**"]
+    },
+    {
+      "groupName": "pytest",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["pytest", "pytest-*"]
+    },
+    {
+      "groupName": "python linters",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["ruff", "mypy", "black", "isort", "pre-commit"]
+    },
+    {
+      "groupName": "fastapi",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["fastapi", "starlette", "uvicorn", "pydantic", "pydantic-core", "pydantic-settings"]
+    }
+  ]
+}
