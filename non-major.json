@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "One pull request for every minor and patch update, merged when the checks pass. Runtimes wait for approval.",
+  "packageRules": [
+    {
+      "description": "Stable packages: one batch, merged when the checks pass.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^0/",
+      "groupName": "all non-major",
+      "groupSlug": "all-non-major",
+      "automerge": true
+    },
+    {
+      "description": "Before 1.0 a minor may break: one batch, left open for review.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "/^0/",
+      "groupName": "non-major 0.x",
+      "groupSlug": "non-major-0x",
+      "automerge": false
+    },
+    {
+      "description": "A new runtime is a decision, whatever its version number says: it waits for a tick in the Dependency Dashboard.",
+      "matchPackageNames": ["python", "node", "/(^|/)python$/", "/(^|/)node$/"],
+      "matchDatasources": ["docker", "python-version", "node-version", "github-runners"],
+      "matchUpdateTypes": ["major", "minor"],
+      "groupName": null,
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

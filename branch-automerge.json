@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Opt-in: updates that merge themselves go straight to the base branch when the checks pass, without a pull request. Needs checks that run on pushes to renovate/** branches and a base branch that takes direct pushes.",
+  "automergeType": "branch"
+}
