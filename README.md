@@ -20,7 +20,7 @@ Anything the repository sets after `extends` wins over the preset.
 
 | Rule | Behaviour |
 |---|---|
-| Batches | Pull requests open on Monday before 9:00 (Buenos Aires), five at most per repository |
+| Batches | Pull requests open on Monday (Buenos Aires time), five at most per repository |
 | Release age | A release is taken once it is three days old |
 | Minor and patch | One pull request for all of them, merged when the checks pass ([`non-major.json`](non-major.json)) |
 | Before 1.0 | Minor and patch updates of 0.x packages arrive in a pull request of their own and wait for review |
